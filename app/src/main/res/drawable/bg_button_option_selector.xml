@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Сначала: если выбрано -->
+    <item android:drawable="@drawable/bg_button_option_selected" android:state_selected="true"/>
+
+    <!-- Потом: если нажато (опционально) -->
+    <item android:drawable="@drawable/bg_button_option_default" />
+
+
+
+</selector>
+

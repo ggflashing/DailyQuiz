@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_start">
+
+    <fragment
+        android:id="@+id/navigation_start"
+        android:name="com.example.dailyquiz.ui.home.StartFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_start" >
+        <action
+            android:id="@+id/action_navigation_start_to_navigation_history"
+            app:destination="@id/navigation_history" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_history"
+        android:name="com.example.dailyquiz.ui.dashboard.HistoryFragment"
+        android:label="@string/title_dashboard"
+        tools:layout="@layout/fragment_history" >
+        <action
+            android:id="@+id/action_navigation_history_to_navigation_start"
+            app:destination="@id/navigation_start" />
+        <action
+            android:id="@+id/action_navigation_history_to_navigation_Quiz_Analysis"
+            app:destination="@id/navigation_Quiz_Analysis" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_Quiz_Analysis"
+        android:name="com.example.dailyquiz.ui.notifications.Quiz_analysis_Fragment"
+        android:label="@string/title_notifications"
+        tools:layout="@layout/fragment_quiz_analysis" >
+        <action
+            android:id="@+id/action_navigation_Quiz_Analysis_to_navigation_start"
+            app:destination="@id/navigation_start" />
+        <action
+            android:id="@+id/action_navigation_Quiz_Analysis_to_navigation_history"
+            app:destination="@id/navigation_history" />
+    </fragment>
+</navigation>
