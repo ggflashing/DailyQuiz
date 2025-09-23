@@ -3,7 +3,7 @@
 
     <item android:drawable="@drawable/bg_contuniu" android:state_selected="true"/>
 
-    <!-- Потом: если нажато (опционально) -->
+
     <item android:drawable="@drawable/bg_incorrect_continue" android:state_enabled="false" />
 
 

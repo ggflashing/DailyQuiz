@@ -1,10 +1,10 @@
 package com.example.dailyquiz.models
 
 data class QuizQuestionEntity(
-    val index: Int,                // позиция вопроса
-    val question: String,          // текст вопроса
-    val options: List<String>,     // варианты ответов (правильный + неправильные)
-    val selectedAnswer: String?,   // что выбрал пользователь
+    val index: Int,
+    val question: String,
+    val options: List<String>,
+    val selectedAnswer: String?,
     val correctAnswer: String,
-    val totalQuestions: Int// правильный ответ
+    val totalQuestions: Int
 )

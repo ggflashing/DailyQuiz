@@ -84,7 +84,7 @@ class QuizAdapter(
 
 
 
-            // Делаем кнопки неактивными (только для показа)
+
             optionButtons.forEach { it.isEnabled = false }
         }
     }

@@ -3,7 +3,7 @@
 
     <item android:drawable="@drawable/bg_button_option_correct" android:state_enabled="false"/>
 
-    <!-- Потом: если нажато (опционально) -->
+
     <item android:drawable="@drawable/bg_button_option_incorrect" android:state_enabled="false"/>
 
     <item android:drawable="@drawable/bg_button_option_default" android:state_enabled="true"/>

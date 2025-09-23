@@ -28,7 +28,7 @@ abstract class QuizDatabase : RoomDatabase() {
                     "quiz_database"
                 )
                     .fallbackToDestructiveMigration()
-                    .allowMainThreadQueries()// для избежания ошибок миграции
+                    .allowMainThreadQueries()
                     .build()
                 INSTANCE = instance
                 instance

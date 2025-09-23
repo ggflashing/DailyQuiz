@@ -59,36 +59,33 @@ dependencies {
 
 
 
-    // Retrofit - Объект который приносит данные с Бэкендсервера и относит
+   
     implementation (libs.retrofit)
 
-    //Gson  - Формат данных, и конвертер в Json приходящих данных с Бэкенд-сервера
+
     implementation (libs.converter.gson)
     implementation(libs.gson)
 
-// Interceptor  Okttp - для логирования запросов и ответов
-    // (правила сколько стучаться на сервер и ждать данные нашему Retrofit)
+
     implementation(libs.logging.interceptor)
     implementation (libs.okhttp)
 
-    //Delegates viewBinding
-    // - один ViewBinding работает на все фрагменты,
-    // умеет работать  в Не-главном потоке
+
     implementation (libs.viewbindingpropertydelegate)
     implementation (libs.viewbindingpropertydelegate.noreflection)
 
-    // Room -Сохранение в локальной базе данных
+
     implementation(libs.room)
     implementation(libs.room.runtime)
 
 
-    implementation ("androidx.room:room-ktx:2.4.3")  // для работы с корутинами
+    implementation ("androidx.room:room-ktx:2.4.3")
     implementation("androidx.room:room-runtime:2.4.2")
 
     implementation("com.google.dagger:dagger:2.40.5")
 
-    implementation("androidx.room:room-runtime:2.5.0")  // Обнови на последнюю версию
-    kapt("androidx.room:room-compiler:2.5.0")  // Обнови на последнюю версию
+    implementation("androidx.room:room-runtime:2.5.0")
+    kapt("androidx.room:room-compiler:2.5.0")
 
 
     implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.0")
