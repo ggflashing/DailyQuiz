@@ -23,5 +23,8 @@ interface QuizHistoryDao {
     @Query("SELECT * FROM quiz_history")
     fun getAllHistory(): List<QuizHistoryEntity>
 
+    @Delete
+    fun deleteHistory(history: QuizHistoryEntity)
+
 
 }

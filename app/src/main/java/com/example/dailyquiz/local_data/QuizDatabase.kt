@@ -9,6 +9,8 @@ import androidx.room.TypeConverters
 
 @Database(entities = [QuizHistoryEntity::class], version = 1)
 @TypeConverters(Converters::class)
+
+
 abstract class QuizDatabase : RoomDatabase() {
 
 

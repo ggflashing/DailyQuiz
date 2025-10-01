@@ -3,15 +3,16 @@ package com.example.dailyquiz.ui.dashboard
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.example.dailyquiz.R
 import com.example.dailyquiz.databinding.ItemCardHistoryBinding
+import com.example.dailyquiz.local_data.QuizDatabase
 import com.example.dailyquiz.local_data.QuizHistoryEntity
 
 
 class Hystory_adapter(
     var context: Context, var list: List<QuizHistoryEntity>,
-
     val onItemClick: (history: QuizHistoryEntity, questionIndex: Int) -> Unit
 )
     :RecyclerView.Adapter<Hystory_adapter.ViewHolder>(){
@@ -69,10 +70,50 @@ class Hystory_adapter(
                     onItemClick(QuizHistoryEntity,position)
                 }
 
+
+                root.setOnLongClickListener { view ->
+                    val popup = androidx.appcompat.widget.PopupMenu(context, view)
+                    popup.inflate(R.menu.history_item_menu)
+
+                    popup.setOnMenuItemClickListener { menuItem ->
+                        when (menuItem.itemId) {
+                            R.id.menu_delete -> {
+
+                                val dao = QuizDatabase.getDatabase(context).quizHistoryDao()
+                                Thread {
+                                    dao.deleteHistory(QuizHistoryEntity)
+                                }.start()
+
+
+                                val mutableList = list.toMutableList()
+                                mutableList.removeAt(adapterPosition)
+                                updateList(mutableList)
+
+
+                                AlertDialog.Builder(context)
+                                    .setTitle("Попытка удалена")
+                                    .setMessage("  Вы можете пройти викторину снова,\n  когда будете готовы")
+                                    .setPositiveButton("закрыть") { dialog, _ ->
+                                        dialog.dismiss()
+                                    }
+                                    .show()
+
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+                    popup.show()
+                    true
+                }
+
+
             }
 
 
         }
+
+
     }
 
 }
