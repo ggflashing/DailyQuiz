@@ -70,7 +70,6 @@ class Hystory_adapter(
                     onItemClick(QuizHistoryEntity,position)
                 }
 
-
                 root.setOnLongClickListener { view ->
                     val popup = androidx.appcompat.widget.PopupMenu(context, view)
                     popup.inflate(R.menu.history_item_menu)
@@ -110,8 +109,8 @@ class Hystory_adapter(
 
 
 
-            }
 
+            }
 
         }
 
