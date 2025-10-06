@@ -76,41 +76,7 @@ class Hystory_adapter(
 
 
 
-                root.setOnLongClickListener { view ->
-                    val popup = androidx.appcompat.widget.PopupMenu(context, view)
-                    popup.inflate(R.menu.history_item_menu)
 
-                    popup.setOnMenuItemClickListener { menuItem ->
-                        when (menuItem.itemId) {
-                            R.id.menu_delete -> {
-
-                                val dao = QuizDatabase.getDatabase(context).quizHistoryDao()
-                                Thread {
-                                    dao.deleteHistory(QuizHistoryEntity)
-                                }.start()
-
-
-                                val mutableList = list.toMutableList()
-                                mutableList.removeAt(adapterPosition)
-                                updateList(mutableList)
-
-
-                                AlertDialog.Builder(context)
-                                    .setTitle("Попытка удалена")
-                                    .setMessage("  Вы можете пройти викторину снова,\n  когда будете готовы")
-                                    .setPositiveButton("закрыть") { dialog, _ ->
-                                        dialog.dismiss()
-                                    }
-                                    .show()
-
-                                true
-                            }
-                            else -> false
-                        }
-                    }
-                    popup.show()
-                    true
-                }
             }
 
         }
