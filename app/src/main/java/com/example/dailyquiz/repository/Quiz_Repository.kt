@@ -36,6 +36,7 @@ class Quiz_Repository {
             override fun onResponse(call: Call<Quiz_respons>, response: Response<Quiz_respons>) {
                 if (response.isSuccessful) {
                     data.postValue(response.body()?.results)
+
                 } else {
                     data.postValue(null)
                 }
